@@ -4,9 +4,8 @@
 def tong_phi(ds_phi):
     """Tổng phí sửa (nghìn đồng) trong list ds_phi, tính bằng đệ quy.
     Ví dụ: tong_phi([150, 200, 90]) trả 440; tong_phi([]) trả 0."""
-    # HOAN_THIEN
-    pass
-
+    if ds_phi is None:
+        return 0
 
 def la_doi_xung(ma):
     """Mã giảm giá đối xứng: đọc xuôi và đọc ngược giống nhau thì trả True, ngược lại trả False.

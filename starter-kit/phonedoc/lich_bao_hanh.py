@@ -51,7 +51,7 @@ class LichBaoHanh:
 
 
     def hoan_tac(self):
-        if self._lich_su.is_empty:
+        if self._lich_su.is_empty():
             return None
         thao_tac = self._lich_su.pop()
         if thao_tac[0] == "dat":

@@ -1,15 +1,28 @@
-"""Mục 4.7 (Pha 2): kiểm thử phương thức roi_hang của LinkedQueue.
-Chạy trong thư mục phonedoc: python -m pytest -q test_roi_hang.py
-Khi viết thân hàm test, xoá dòng assert False đi kèm.
-"""
 from hang_doi import LinkedQueue
 
 
 def test_roi_may_cuoi_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    queue = LinkedQueue()
+    queue.enqueue("BH-111")
+    queue.enqueue("BH-222")
+    queue.enqueue("BH-333")
+
+    result = queue.roi_hang("BH-333")
+    queue.enqueue("BH-444")
+
+    assert result is True
+    assert queue.to_list() == ["BH-111", "BH-222", "BH-444"]
+    assert queue.size() == 3
 
 
 def test_roi_may_dau_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    queue = LinkedQueue()
+    queue.enqueue("BH-111")
+    queue.enqueue("BH-222")
+
+    result = queue.roi_hang("BH-111")
+
+    assert result is True
+    assert queue.to_list() == ["BH-222"]
+    assert queue.dequeue() == "BH-222"
+    assert queue.size() == 0

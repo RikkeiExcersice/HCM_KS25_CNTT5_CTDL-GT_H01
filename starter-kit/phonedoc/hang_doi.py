@@ -37,30 +37,51 @@ class LinkedQueue:
         return ket_qua
 
     def enqueue(self, value):
-        """Thêm value vào cuối hàng trong O(1)."""
-        new_node = Node(value)
-        if self.head is None:
-            self.head = new_node
-            self.tail = new_node
-        else:
-            self.tail.next = new_node
-        self._size += 1
-
+            new_node = Node(value)
+            if self.head is None:
+                self.head = new_node
+                self.tail = new_node
+            else:
+                self.tail.next = new_node
+                self.tail = new_node
+            self._size += 1
 
     def dequeue(self):
         if self.head is None:
-            raise ValueError("Hàng đợi rỗng")
-        removed = self.head.value
+            raise IndexError("hàng đợi rỗng")
+        removed_value = self.head.value
         self.head = self.head.next
+        if self.head is None:
+            self.tail = None
         self._size -= 1
-        return removed
+        return removed_value
 
     def size(self):
         return self._size
 
 
     def roi_hang(self, value):
-        """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
-        Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+            if self.head is None:
+                return False
+
+            if self.head.value == value:
+                self.head = self.head.next
+                if self.head is None:
+                    self.tail = None
+                self._size -= 1
+                return True
+
+            prev_node = self.head
+            current_node = self.head.next
+
+            while current_node is not None:
+                if current_node.value == value:
+                    prev_node.next = current_node.next
+                    if current_node == self.tail:
+                        self.tail = prev_node
+                    self._size -= 1
+                    return True
+                prev_node = current_node
+                current_node = current_node.next
+
+            return False

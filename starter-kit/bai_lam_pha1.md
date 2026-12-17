@@ -1,8 +1,8 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
 
 - **Mã đề:** 10
-- **Họ tên:**
-- **Lớp:**
+- **Họ tên:*Nguyễn Trọng KHang*
+- **Lớp:*HCM_KS25_CNTT5*
 - **Link repository:**
 - **Hệ điều hành (Windows/macOS):**
 - **Phiên bản Python (gõ `python --version`):**

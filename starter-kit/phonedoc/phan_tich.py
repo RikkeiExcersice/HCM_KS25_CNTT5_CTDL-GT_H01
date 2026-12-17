@@ -11,7 +11,8 @@ def tim_may(ds_may, ma_bao_hanh):
         if ds_may[i]["ma_bao_hanh"] == ma_bao_hanh:
             return i
     return None
-
+"""Do phuc tap xau nhat: O(n)
+        Danh sách được duyệt từ đầu đến cuối, số bước dựa trên số phần tử, nếu phần tử nằm cuối, ta phải tốn n bước để tìm"""
 
 def loc_trung(ds_may):
     """Trả về list mã bảo hành, bỏ các mã bảo hành bị ghi trùng, giữ thứ tự lần xuất hiện đầu tiên."""
@@ -20,6 +21,8 @@ def loc_trung(ds_may):
         if may["ma_bao_hanh"] not in ket_qua:
             ket_qua.append(may["ma_bao_hanh"])
     return ket_qua
+"""Do phuc tap xau nhat: O(n)
+        Danh sách được duyệt từ đầu đến cuối, số bước dựa trên số phần tử, nếu phần tử nằm cuối, ta phải tốn n bước để tìm"""
 
 
 def goi_het(ds_cho):
@@ -29,3 +32,5 @@ def goi_het(ds_cho):
         may = ds_cho.pop(0)
         da_goi.append(may["ma_bao_hanh"])
     return da_goi
+"""Do phuc tap xau nhat: O(n)
+        Danh sách được duyệt từ đầu đến cuối, số bước dựa trên số phần tử, nếu phần tử nằm cuối, ta phải tốn n bước để tìm"""
